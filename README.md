@@ -14,7 +14,8 @@ perform for it. As a result:
 - headphones are detected, but are also silent
 - the internal microphone is not affected
 
-The issue occurs with BIOS 1.02 (`R3AET28W`).
+The issue occurs with BIOS 1.02 (`R3AET28W`). As of November 2026,
+`fwupdmgr get-updates` offers no newer BIOS for this model.
 
 ## Affected hardware
 
