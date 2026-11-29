@@ -14,16 +14,19 @@ perform for it. As a result:
 - headphones are detected, but are also silent
 - the internal microphone is not affected
 
+The issue occurs with BIOS 1.02 (`R3AET28W`).
+
 ## Affected hardware
 
-| Model | Codec | Vendor ID | Subsystem ID |
-|---|---|---|---|
-| ThinkPad E14 Gen 8 (Intel) | SN6140 | `0x14f11f87` | `0x17aa513e` |
+| Model | Codec | Vendor ID | Subsystem ID | BIOS |
+|---|---|---|---|---|
+| ThinkPad E14 Gen 8 (Intel) | SN6140 | `0x14f11f87` | `0x17aa513e` | 1.02 (`R3AET28W`) |
 
 To check your system:
 
 ```bash
 cat /proc/asound/card*/codec#* | grep -E "Codec|Vendor Id|Subsystem Id"
+cat /sys/class/dmi/id/bios_version
 ```
 
 Other Lenovo models using the SN6140 may be affected. See
@@ -36,7 +39,8 @@ Other Lenovo models using the SN6140 may be affected. See
 - The `snd_hda_intel` driver with `CONFIG_SND_HDA_PATCH_LOADER` enabled
   (default on Ubuntu, Linux Mint, Fedora and Arch kernels)
 
-Works on Linux Mint 22.3 (HWE), Linux Mint 27 and Fedora 45.
+Works on Linux Mint 22.3 (HWE), Linux Mint 27 and Fedora 45 with BIOS 1.02
+(`R3AET28W`).
 
 ## Quick test
 
